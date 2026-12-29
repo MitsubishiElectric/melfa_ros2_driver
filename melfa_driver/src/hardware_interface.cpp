@@ -300,6 +300,7 @@ MELFAPositionHardwareInterface::on_activate(const rclcpp_lifecycle::State& previ
     }
   }
   joint_position_commands_ = joint_position_states_;
+  active_ = true;
 
   // Initialization of IO commands
   hand_io_commands_[0] = hand_io_limits_[0];
@@ -376,6 +377,7 @@ MELFAPositionHardwareInterface::on_deactivate(const rclcpp_lifecycle::State& pre
 
   // Sends End command to the Melfa controller API for terminating communication
   RCLCPP_INFO(rclcpp::get_logger("MELFAPositionHardwareInterface"), "Stopping ...please wait...");
+  active_ = false;
   api_wrap_->cmd_pack.cmd_type = MXT_CMD_END;
   int is_deactivated = api_wrap_->WriteToRobot_CMD_();
 
@@ -539,6 +541,10 @@ hardware_interface::return_type MELFAPositionHardwareInterface::read(const rclcp
    *
    */
 
+  if (!active_)
+  {
+    return hardware_interface::return_type::OK;
+  }
   // Read Feedback packet from Melfa Controller API
   if (api_wrap_->ReadFromRobot_FB_() != 0)
   {
@@ -713,6 +719,10 @@ hardware_interface::return_type MELFAPositionHardwareInterface::write(const rclc
    *
    */
 
+  if (!active_)
+  {
+    return hardware_interface::return_type::OK;
+  }
   // Joint Position commands update from ROS2 controller to Melfa Controller API
   api_wrap_->cmd_pack.cmd_type = MXT_CMD_MOVE;
 
