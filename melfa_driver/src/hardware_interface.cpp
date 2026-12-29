@@ -300,6 +300,8 @@ MELFAPositionHardwareInterface::on_activate(const rclcpp_lifecycle::State& previ
     }
   }
   joint_position_commands_ = joint_position_states_;
+  hold_position_ = joint_position_states_;
+  hold_after_activate_ = true;
 
   // Initialization of IO commands
   hand_io_commands_[0] = hand_io_limits_[0];
@@ -712,6 +714,29 @@ hardware_interface::return_type MELFAPositionHardwareInterface::write(const rclc
    * @returns hardware_interface::return_type::OK after writing interfaces to API.
    *
    */
+
+  // A controller that stayed active while the hardware was not (ros2_control on Humble leaves it active after a
+  // read error) still writes the target it held before. After an activation, send the position read at that
+  // moment until a command comes within 0.01 (rad, or m for a linear joint) of it, as the start of a new goal does.
+  if (hold_after_activate_)
+  {
+    double distance = 0.0;
+    for (size_t i = 0; i < joint_position_commands_.size(); i++)
+    {
+      distance = std::max(distance, std::abs(joint_position_commands_[i] - hold_position_[i]));
+    }
+    if (distance > 0.01)
+    {
+      RCLCPP_WARN_THROTTLE(rclcpp::get_logger("MELFAPositionHardwareInterface"), throttle_clock_, 2000,
+                           "Command is %.3f rad from the robot after activation: holding position. "
+                           "Restart the controller or send a new goal.", distance);
+      joint_position_commands_ = hold_position_;
+    }
+    else
+    {
+      hold_after_activate_ = false;
+    }
+  }
 
   // Joint Position commands update from ROS2 controller to Melfa Controller API
   api_wrap_->cmd_pack.cmd_type = MXT_CMD_MOVE;
