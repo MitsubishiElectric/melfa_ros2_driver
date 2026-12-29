@@ -155,6 +155,9 @@ private:
   std::vector<uint16_t> misc2_io_limits_; 
   std::vector<uint16_t> misc3_io_limits_; 
 
+  // False between on_deactivate and the next on_activate: nothing is sent, and no answer is expected.
+  bool active_ = false;
+
 
 };
 
