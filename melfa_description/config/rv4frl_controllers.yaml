@@ -50,6 +50,21 @@ rv4frl_controller:
 
     state_publish_rate: 286.0 # Defaults to 50
     action_monitor_rate: 20.0 # Defaults to 20
+    # Without a goal tolerance a trajectory is reported as succeeded wherever the robot is.
+    constraints:
+      goal_time: 1.0 # Seconds the robot may take after the end of a trajectory. 0.0 waits forever
+      $(var prefix)rv4frl_joint_1:
+        goal: 0.01
+      $(var prefix)rv4frl_joint_2:
+        goal: 0.01
+      $(var prefix)rv4frl_joint_3:
+        goal: 0.01
+      $(var prefix)rv4frl_joint_4:
+        goal: 0.01
+      $(var prefix)rv4frl_joint_5:
+        goal: 0.01
+      $(var prefix)rv4frl_joint_6:
+        goal: 0.01
 
 gpio_controller:
   ros__parameters:
