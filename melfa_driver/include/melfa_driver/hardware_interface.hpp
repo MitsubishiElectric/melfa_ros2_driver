@@ -155,6 +155,11 @@ private:
   std::vector<uint16_t> misc2_io_limits_; 
   std::vector<uint16_t> misc3_io_limits_; 
 
+  // True from an activation until a commanded position is first close to the one read at that activation.
+  bool hold_after_activate_ = false;
+  std::vector<double> hold_position_;
+  rclcpp::Clock throttle_clock_{RCL_STEADY_TIME};
+
 
 };
 

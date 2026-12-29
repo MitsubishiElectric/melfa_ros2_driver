@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<!-- The ros2_control part of melfa_description/urdf/rv7frl/rv7frl.urdf.xacro for a real robot (controller type R), with the robot at 127.0.0.1:10071. -->
+<robot name="rv7frl">
+  <ros2_control name="rv7frl" type="system">
+    <hardware>
+      <plugin>melfa_driver/MELFAPositionHardwareInterface</plugin>
+      <param name="prefix"></param>
+      <param name="robot_ip">127.0.0.1</param>
+      <param name="robot_port">10071</param>
+      <param name="scara">0</param>
+      <param name="is_j7">0</param>
+      <param name="j7_linear">0</param>
+      <param name="is_j8">0</param>
+      <param name="j8_linear">0</param>
+      <param name="packet_lost_log">1</param>
+      <!-- Controller Type R/Q/D -->
+      <param name="controller_type">R</param>
+      <!-- Limits of IO with respect to controller_type -->
+      <param name="hand_io_limits">764,907</param>
+      <param name="plc_link_io_limits">10000,11023</param>
+      <param name="safety_input_limits">128,135,160,167</param>
+      <param name="safety_output_limits">128,131,160,163</param>
+      <param name="io_unit_limits">11024, 12047</param>
+      <param name="misc1_io_limits">12048, 14095</param>
+      <param name="misc2_io_limits">14096, 16143</param>
+      <param name="misc3_io_limits">16144, 18191</param>
+      <param name="io_control_mode">1111111</param>
+    </hardware>
+    <joint name="rv7frl_joint_1">
+      <param name="initial_position">0.0</param>
+      <command_interface name="position">
+        <param name="min">-4.188790</param>
+        <param name="max">4.188790</param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rv7frl_joint_2">
+      <param name="initial_position">0.0</param>
+      <command_interface name="position">
+        <param name="min">-1.919862</param>
+        <param name="max">2.268928</param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rv7frl_joint_3">
+      <param name="initial_position">1.571</param>
+      <command_interface name="position">
+        <param name="min">0.0</param>
+        <param name="max">2.827433</param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rv7frl_joint_4">
+      <param name="initial_position">0.0</param>
+      <command_interface name="position">
+        <param name="min">-3.490659</param>
+        <param name="max">3.490659</param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rv7frl_joint_5">
+      <param name="initial_position">1.571</param>
+      <command_interface name="position">
+        <param name="min">-2.094395</param>
+        <param name="max">2.094395</param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rv7frl_joint_6">
+      <param name="initial_position">0.0</param>
+      <command_interface name="position">
+        <param name="min">-6.283185</param>
+        <param name="max">6.283185</param>
+      </command_interface>
+      <state_interface name="position"/>
+    </joint>
+    <gpio name="hand_io">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="plc_link_io">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="safety_io">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="io_unit">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="misc1_io">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="misc2_io">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="misc3_io">
+      <state_interface name="bit_id"/>
+      <state_interface name="bit_mask"/>
+      <state_interface name="bit_send_type"/>
+      <state_interface name="input_data"/>
+      <state_interface name="output_data"/>
+      <command_interface name="bit_id"/>
+      <command_interface name="bit_mask"/>
+      <command_interface name="bit_recv_type"/>
+      <command_interface name="bit_send_type"/>
+      <command_interface name="output_data"/>
+    </gpio>
+    <gpio name="io_control_mode">
+      <state_interface name="io_mode"/>
+      <command_interface name="io_mode"/>
+    </gpio>
+    <gpio name="ctrl">
+      <state_interface name="ctrl_type"/>
+      <command_interface name="ctrl_type"/>
+    </gpio>
+  </ros2_control>
+</robot>

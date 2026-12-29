@@ -74,6 +74,12 @@ if(BUILD_TESTING)
   # a copyright and license is added to all source files
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
+
+  find_package(ament_cmake_gtest REQUIRED)
+  find_package(lifecycle_msgs REQUIRED)
+  ament_add_gtest(test_reactivation test/test_reactivation.cpp)
+  target_compile_definitions(test_reactivation PRIVATE TEST_URDF="${CMAKE_CURRENT_SOURCE_DIR}/test/rv7frl_ros2_control.urdf")
+  ament_target_dependencies(test_reactivation hardware_interface lifecycle_msgs rclcpp rclcpp_lifecycle)
 endif()
 
 ## EXPORTS
